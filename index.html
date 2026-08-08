@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Do You Experience the World? — Human Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F6F1E7;
+    --card: #FFFDF8;
+    --ink: #2B2A33;
+    --ink-soft: #5A5A63;
+    --slate: #5C7A99;
+    --slate-deep: #3F5C79;
+    --mauve: #C98FA0;
+    --mustard: #E7B94A;
+    --coral: #D8624A;
+    --line: #E4DBC8;
+    --radius: 22px;
+    --shadow: 0 12px 30px -14px rgba(43,42,51,0.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Work Sans', 'Noto Sans TC', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+  }
+  .app{
+    width:100%;
+    max-width:520px;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    padding: 28px 22px 40px;
+  }
+  .en{ }
+  .zh{ font-family:'Noto Sans TC','Work Sans',sans-serif; color: var(--ink-soft); }
+  .display{
+    font-family:'Fraunces','Noto Serif TC',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .display.zh{ font-family:'Noto Serif TC','Fraunces',serif; color: var(--ink); }
+
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:28px;
+    margin-bottom: 18px;
+  }
+  .backbtn{
+    background:none;border:none;cursor:pointer;
+    font-family:'Work Sans',sans-serif;
+    font-size:14px;color:var(--ink-soft);
+    padding:6px 4px;
+    display:flex;align-items:center;gap:4px;
+    visibility:hidden;
+  }
+  .backbtn.show{visibility:visible;}
+  .progress-dots{display:flex;gap:6px;}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--line);}
+  .dot.active{background:var(--slate);}
+
+  .screen{
+    display:none;
+    flex:1;
+    flex-direction:column;
+    animation: fadein .5s ease;
+  }
+  .screen.active{display:flex;}
+  @media (prefers-reduced-motion: reduce){
+    .screen{animation:none;}
+    *{transition:none !important;}
+  }
+  @keyframes fadein{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color: var(--slate-deep);
+    margin-bottom:10px;
+    font-weight:600;
+  }
+  h1.display{ font-size:30px; line-height:1.25; margin:0 0 6px; }
+  h1.display.zh{ font-size:24px; margin-top:2px; }
+  p{ line-height:1.7; font-size:15.5px; margin:0 0 14px; color: var(--ink); }
+  p.zh{ font-size:15px; }
+  .muted{ color: var(--ink-soft); }
+
+  .spacer{flex:1;}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    background: var(--slate-deep);
+    color:#fff;
+    border:none;
+    border-radius: 999px;
+    padding: 15px 26px;
+    font-family:'Work Sans',sans-serif;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    width:100%;
+    box-shadow: var(--shadow);
+  }
+  .btn:active{ transform: translateY(1px); }
+  .btn.secondary{
+    background:transparent;
+    color: var(--ink-soft);
+    box-shadow:none;
+    text-decoration: underline;
+    text-underline-offset:3px;
+    font-weight:500;
+  }
+  .btn:disabled{ opacity:.35; cursor:not-allowed; }
+  .btn-row{ display:flex; gap:10px; }
+  .btn-row .btn{ flex:1; }
+
+  .card{
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+  }
+
+  /* Cover */
+  .cover-figures{
+    display:flex; justify-content:center; gap:8px; margin: 26px 0 8px;
+    opacity:.9;
+  }
+  .cover-figures img{ width:52px; height:auto; filter: saturate(0.92); }
+  .time-pill{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:13px; color:var(--ink-soft);
+    background:#EFE7D6; border-radius:999px; padding:6px 14px; margin: 4px 0 22px;
+  }
+
+  /* Question screens */
+  .q-block{ margin-bottom: 22px; }
+  .q-num{ font-size:12px; color:var(--slate-deep); font-weight:600; margin-bottom:6px; }
+  .q-en{ font-size:16px; margin-bottom:4px; }
+  .q-zh{ font-size:14px; color:var(--ink-soft); margin-bottom:12px; }
+  .scale{ display:flex; justify-content:space-between; gap:6px; }
+  .scale label{
+    flex:1; text-align:center; cursor:pointer;
+  }
+  .scale input{ position:absolute; opacity:0; width:1px; height:1px; }
+  .scale .bubble{
+    width:100%; aspect-ratio:1/1; border-radius:50%;
+    border: 1.5px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; color:var(--ink-soft);
+    background:#fff;
+    transition: all .15s ease;
+  }
+  .scale input:checked + .bubble{
+    background: var(--slate-deep);
+    border-color: var(--slate-deep);
+    color:#fff;
+  }
+  .scale input:focus-visible + .bubble{ outline:2px solid var(--slate); outline-offset:2px; }
+  .scale-caption{ display:flex; justify-content:space-between; font-size:10.5px; color:var(--ink-soft); margin-top:6px; }
+
+  /* Loading */
+  .loading-wrap{ display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1; text-align:center; }
+  .loading-dot{
+    width:10px;height:10px;border-radius:50%;background:var(--mauve);
+    animation: pulse 1.1s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:.3; transform:scale(.8);} 50%{opacity:1; transform:scale(1);} }
+
+  /* Result */
+  .result-figure{ display:flex; justify-content:center; align-items:flex-end; gap:14px; margin: 18px 0 8px; }
+  .result-figure img{ height:120px; width:auto; }
+  .result-figure.dual img.secondary{ height:88px; opacity:.85; }
+  .result-name{ text-align:center; margin: 8px 0 4px; }
+  .result-name .display{ font-size:26px; }
+  .storyline{ text-align:center; font-style:italic; color:var(--ink-soft); margin-bottom:6px; }
+
+  .gc-block{ margin-bottom:18px; padding-bottom:18px; border-bottom:1px solid var(--line); }
+  .gc-block:last-child{ border-bottom:none; }
+  .gc-label{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--slate-deep); font-weight:600; margin-bottom:6px; }
+
+  /* map */
+  .dim-row{ margin-bottom:14px; }
+  .dim-label{ display:flex; justify-content:space-between; font-size:13px; margin-bottom:5px; }
+  .dim-label .zh{ font-size:12px; }
+  .dim-track{ background:#EFE7D6; border-radius:999px; height:8px; overflow:hidden; }
+  .dim-fill{ height:100%; border-radius:999px; background: linear-gradient(90deg, var(--slate), var(--mauve)); }
+
+  /* share card */
+  .share-card{
+    background: linear-gradient(160deg, #EFE7D6, var(--bg));
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align:center;
+    border: 1px solid var(--line);
+    margin-bottom:18px;
+  }
+  .share-card .brand{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--slate-deep); margin-bottom:14px; }
+  .share-card img{ width:96px; margin-bottom:10px; }
+  .tag-hint{ text-align:center; font-size:13px; color:var(--ink-soft); margin-top:6px; }
+
+  /* email */
+  .email-input{
+    width:100%; padding:14px 16px; border-radius:14px; border:1.5px solid var(--line);
+    font-size:15px; font-family:'Work Sans',sans-serif; margin-bottom:12px; background:#fff;
+  }
+  .email-input:focus-visible{ outline:2px solid var(--slate); }
+
+  /* references */
+  .refs{ font-size:12.5px; color:var(--ink-soft); line-height:1.8; }
+  .refs ol{ padding-left:18px; }
+  .disclaimer{ font-size:12px; color:var(--ink-soft); background:#EFE7D6; border-radius:14px; padding:14px 16px; margin-top:16px; line-height:1.7; }
+
+  a{ color: var(--slate-deep); }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <div class="topbar">
+    <button class="backbtn" id="backBtn" aria-label="Back">← <span class="zh">上一步</span></button>
+    <div class="progress-dots" id="progressDots"></div>
+    <div style="width:40px"></div>
+  </div>
+
+  <!-- Screen 01 — Cover -->
+  <section class="screen active" data-screen="cover">
+    <div class="spacer" style="flex:0.3"></div>
+    <div class="eyebrow en">Human Space</div>
+    <h1 class="display en">How Do You Experience the World?</h1>
+    <h1 class="display zh">你是怎麼感受這個世界的？</h1>
+    <p class="en">A short self-exploration experience, about how you notice, understand, and respond to the world — inspired by research on Sensory Processing Sensitivity.</p>
+    <p class="zh">一段短短的自我探索體驗，關於你如何察覺、理解與回應世界，靈感來自感覺處理敏感度（SPS）相關研究。</p>
+    <div class="cover-figures">
+      <img src="little-noticer.png" alt=""><img src="deep-diver.png" alt=""><img src="wonder-collector.png" alt=""><img src="quiet-seeker.png" alt=""><img src="quiet-observer.png" alt="">
+    </div>
+    <span class="time-pill">3–5 min · 3–5 分鐘 · No right or wrong answers</span>
+    <div class="spacer"></div>
+    <button class="btn" onclick="goTo('concept')">Start <span class="zh" style="color:#fff;opacity:.85;margin-left:4px;">開始</span></button>
+  </section>
+
+  <!-- Screen 02 — Concept -->
+  <section class="screen" data-screen="concept">
+    <div class="spacer" style="flex:0.2"></div>
+    <div class="card">
+      <p class="en"><strong>Sensitivity isn't a switch that's either on or off.</strong></p>
+      <p class="zh">敏感並不是一個開關。</p>
+      <p class="en">People differ in how they notice, process, and respond to the world. Some experiences may stand out strongly for you, while others may barely register.</p>
+      <p class="zh">每個人感受世界的方式都不同。有些事情可能很容易被你察覺，有些則可能幾乎不會引起你的注意。</p>
+      <p class="en">This isn't a test to tell you who you are. It's a small map to notice how you experience the world.</p>
+      <p class="zh" style="margin-bottom:0;">這不是一個要告訴你「你是誰」的測驗，而是一張小小的地圖，陪你看看你是怎麼感受這個世界的。</p>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn" onclick="goTo('before')">Continue <span class="zh" style="color:#fff;opacity:.85;margin-left:4px;">繼續</span></button>
+  </section>
+
+  <!-- Screen 03 — Before you begin -->
+  <section class="screen" data-screen="before">
+    <div class="spacer" style="flex:0.2"></div>
+    <p class="en">15 short statements. Answer with what feels true for you — not what you think sounds better.</p>
+    <p class="zh">15 個簡短的敘述，依照你真實的感覺作答，不用想哪個答案「聽起來比較好」。</p>
+    <div class="card" style="margin:14px 0;">
+      <div class="scale-caption" style="font-size:13px;">
+        <span>1 Not like me<br><span class="zh">不像我</span></span>
+        <span>5 Very much like me<br><span class="zh">非常像我</span></span>
+      </div>
+    </div>
+    <p class="muted" style="font-size:14px;">本測驗共 15 題，約 5–7 分鐘 <br><span class="en" style="font-size:13px;">This experience has 15 questions and takes about 5–7 minutes.</span></p>
+    <div class="spacer"></div>
+    <button class="btn" onclick="goTo('q1')">Begin <span class="zh" style="color:#fff;opacity:.85;margin-left:4px;">開始作答</span></button>
+  </section>
+
+  <!-- Screens 04-07 — Questions (rendered dynamically) -->
+  <section class="screen" data-screen="q1"><div id="qpage-1"></div><div class="spacer"></div><button class="btn" id="qnext-1" disabled onclick="goTo('q2')">Next <span class="zh" style="color:#fff;opacity:.85;margin-left:4px;">下一頁</span></button></section>
+  <section class="screen" data-screen="q2"><div id="qpage-2"></div><div class="spacer"></div><button class="btn" id="qnext-2" disabled onclick="goTo('q3')">Next <span class="zh" style="color:#fff;opacity:.85;margin-left:4px;">下一頁</span></button></section>
+  <section class="screen" data-screen="q3"><div id="qpage-3"></div><div class="spacer"></div><button class="btn" id="qnext-3" disabled onclick="goTo('q4')">Next <span class="zh" style="color:#fff;opacity:.85;margin-left:4px;">下一頁</span></button></section>
+  <section class="screen" data-screen="q4"><div id="qpage-4"></div><div class="spacer"></div><button class="btn" id="qnext-4" disabled onclick="computeResult()">See my result <span class="zh" style="color:#fff;opacity:.85;margin-left:4px;">查看結果</span></button></section>
+
+  <!-- Screen 08 — Loading -->
+  <section class="screen" data-screen="loading">
+    <div class="loading-wrap">
+      <div class="loading-dot"></div>
+      <p class="muted" style="margin-top:16px;">正在整理你的感受地圖⋯⋯<br><span class="en" style="font-size:13px;">Mapping your sensitivity…</span></p>
+    </div>
+  </section>
+
+  <!-- Screen 09 — Result reveal -->
+  <section class="screen" data-screen="result">
+    <div class="spacer" style="flex:0.15"></div>
+    <p class="en" style="text-align:center;margin-bottom:2px;">And along the way, you might find yourself a little like…</p>
+    <p class="zh" style="text-align:center;">走著走著，你也許會發現自己有一點像……</p>
+    <div class="result-figure" id="resultFigure"></div>
+    <div class="result-name" id="resultName"></div>
+    <div class="storyline" id="resultStoryEn"></div>
+    <div class="storyline zh" id="resultStoryZh"></div>
+    <div id="resultLead" style="margin-top:14px;"></div>
+    <div class="spacer"></div>
+    <button class="btn" onclick="goTo('giftcare')">More about this <span class="zh" style="color:#fff;opacity:.85;margin-left:4px;">查看更多</span></button>
+  </section>
+
+  <!-- Screen 10 — Gift / Care -->
+  <section class="screen" data-screen="giftcare">
+    <div class="spacer" style="flex:0.15"></div>
+    <div class="card" id="giftCareCard"></div>
+    <div class="spacer"></div>
+    <button class="btn" onclick="goTo('map')">Continue <span class="zh" style="color:#fff;opacity:.85;margin-left:4px;">繼續</span></button>
+  </section>
+
+  <!-- Screen 11 — Sensitivity map -->
+  <section class="screen" data-screen="map">
+    <div class="spacer" style="flex:0.1"></div>
+    <h1 class="display en" style="font-size:22px;">Your Sensitivity Map</h1>
+    <h1 class="display zh" style="font-size:18px;">你的感受地圖</h1>
+    <p class="en" style="font-size:14px;">This isn't a score of how sensitive you are overall — just a picture of how these six dimensions showed up in your answers today.</p>
+    <p class="zh" style="font-size:13.5px;">這不是一個「你有多敏感」的總分，只是這六個維度，在你今天的回答裡呈現出來的樣子。</p>
+    <div id="mapBars" style="margin-top:14px;"></div>
+    <div class="spacer"></div>
+    <button class="btn" onclick="goTo('reflect')">Continue <span class="zh" style="color:#fff;opacity:.85;margin-left:4px;">繼續</span></button>
+  </section>
+
+  <!-- Screen 12 — Reflection -->
+  <section class="screen" data-screen="reflect">
+    <div class="spacer"></div>
+    <p class="display en" style="font-size:20px; text-align:center; line-height:1.5;">You don't have to experience everything deeply to experience the world in your own way.</p>
+    <p class="zh" style="text-align:center; font-size:15px;">你不需要對所有事情都有強烈感受，才能擁有自己的感受世界。</p>
+    <div class="spacer"></div>
+    <button class="btn" onclick="goTo('share')">Continue <span class="zh" style="color:#fff;opacity:.85;margin-left:4px;">繼續</span></button>
+  </section>
+
+  <!-- Screen 13 — Share -->
+  <section class="screen" data-screen="share">
+    <div class="spacer" style="flex:0.1"></div>
+    <div class="share-card" id="shareCard">
+      <div class="brand">Human Space</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="saveResultImage()">Save <span class="zh" style="color:#fff;opacity:.85;margin-left:4px;">存圖</span></button>
+      <button class="btn" onclick="shareResult()">Share <span class="zh" style="color:#fff;opacity:.85;margin-left:4px;">分享</span></button>
+    </div>
+    <p class="tag-hint">Tag us when you share — @humanspace____<br>分享時記得標記我們 @humanspace____</p>
+    <canvas id="cardCanvas" width="800" height="1000" style="display:none;"></canvas>
+    <div class="spacer"></div>
+    <button class="btn" onclick="goTo('email')">Continue <span class="zh" style="color:#fff;opacity:.85;margin-left:4px;">繼續</span></button>
+  </section>
+
+  <!-- Screen 14 — Email CTA -->
+  <section class="screen" data-screen="email">
+    <div class="spacer" style="flex:0.15"></div>
+    <h1 class="display en" style="font-size:22px;">Keep exploring.</h1>
+    <h1 class="display zh" style="font-size:18px;">繼續探索自己。</h1>
+    <p class="zh">喜歡我們的小測驗嗎？歡迎留下你的 email，成為首批會員，未來將優先獲得我們的新內容與服務！</p>
+
+    <!-- ConvertKit embed placeholder: replace this block with the official embed code from your ConvertKit form -->
+    <form onsubmit="handleEmailSubmit(event)">
+      <input class="email-input" type="email" required placeholder="you@example.com" id="emailField">
+      <button class="btn" type="submit">Join Human Space Club <span class="zh" style="color:#fff;opacity:.85;margin-left:4px;">加入 Human Space Club</span> →</button>
+    </form>
+    <!-- end ConvertKit embed placeholder -->
+
+    <button class="btn secondary" style="margin-top:10px;" onclick="goTo('refs')">Not now, maybe later <span class="zh" style="margin-left:4px;">暫時不用，稍後再說</span></button>
+    <div class="spacer"></div>
+  </section>
+
+  <!-- Screen 15 — References + Disclaimer -->
+  <section class="screen" data-screen="refs">
+    <div class="spacer" style="flex:0.1"></div>
+    <h1 class="display en" style="font-size:18px;">Science Behind This Experience</h1>
+    <div class="refs">
+      <ol>
+        <li>Aron, E. N., & Aron, A. (1997). <em>Sensory-processing sensitivity and its relation to introversion and emotionality.</em> Journal of Personality and Social Psychology, 73(2), 345–368.</li>
+        <li>Aron, E. N., Aron, A., & Jagiellowicz, J. (2012). <em>Sensory processing sensitivity: A review in the light of the evolution of biological responsivity.</em> Personality and Social Psychology Review, 16(3), 262–282.</li>
+        <li>Greven, C. U., et al. (2019). <em>Sensory processing sensitivity in the context of environmental sensitivity: A critical review and development of research agenda.</em> Neuroscience & Biobehavioral Reviews, 98, 287–305.</li>
+        <li>Jagiellowicz, J., et al. (2011). <em>The trait of sensory processing sensitivity and neural responses to changes in visual scenes.</em></li>
+        <li>Acevedo, B. P., et al. (2014). <em>The highly sensitive brain: an fMRI study of sensory processing sensitivity and response to others' emotions.</em></li>
+        <li>Pluess, M., et al. (2026). <em>Evolution of the concept of sensory processing sensitivity and its measurement: The Highly Sensitive Person scale-revised.</em> Personality and Individual Differences, 257, 113782.</li>
+      </ol>
+    </div>
+    <div class="disclaimer">
+      <strong>Disclaimer</strong> — This experience is for self-exploration and educational purposes only. It is inspired by research on Sensory Processing Sensitivity (SPS), but it is not the official HSP Scale or HSP-R, and has not been clinically or psychometrically validated. It is not intended to diagnose or rule out any mental or physical health condition.
+      <br><br>
+      本體驗僅供自我探索與知識理解使用。內容參考 Sensory Processing Sensitivity（SPS）相關研究，但並非官方 HSP Scale 或 HSP-R，也未經臨床或心理計量驗證。本體驗不能用於診斷或排除任何心理或身體健康狀況。
+    </div>
+    <div style="text-align:center; margin-top:22px;">
+      <button class="btn secondary" onclick="restartQuiz()">Take the quiz again <span class="zh" style="margin-left:4px;">重新測驗</span></button>
+    </div>
+    <div class="spacer"></div>
+  </section>
+
+</div>
+
+<script>
+/* ============ DATA ============ */
+const QUESTIONS = [
+  {id:1, dim:'D', en:"When you walk into a familiar room, you often notice small changes — something moved, a different smell, a shift in the light.", zh:"走進一個熟悉的空間時，你常常會注意到一些小變化，比如：東西被移動了、味道不一樣了、光線有些微不同。"},
+  {id:2, dim:'D', en:"In a photo or a scene, you tend to notice a small detail that others might not mention.", zh:"看一張照片或一個場景時，你常常會注意到一個別人不會特別提起的小細節。"},
+  {id:3, dim:'D', en:"You can usually tell when something familiar has changed slightly, even a small one — a rearranged shelf, a new item on a menu.", zh:"當熟悉的事物出現一點小改變時，像是架上的擺設調動、菜單上多了一道新菜，你通常會察覺到。"},
+  {id:4, dim:'P', en:"After a conversation ends, you sometimes find yourself still thinking about what was said, or what it meant.", zh:"一段對話結束後，你有時候還是會反覆想著剛剛說了什麼、那代表什麼意思。"},
+  {id:5, dim:'P', en:"When making a decision, you tend to consider it from several different angles before settling on one.", zh:"做決定的時候，你常常會從好幾個角度想過一輪，才會定下來。"},
+  {id:6, dim:'P', en:"A single idea or moment can stay with you and keep unfolding in your mind for hours or even days.", zh:"一個想法或片刻，可能會留在你心裡，接下來好幾個小時，甚至好幾天，都還在你腦中慢慢展開。"},
+  {id:7, dim:'S', en:"You can sometimes sense that the mood in a room has shifted, even before anyone says anything.", zh:"有時候即使還沒有人開口，你也能感覺到一個空間裡的氣氛好像變了。"},
+  {id:8, dim:'S', en:"You tend to notice small changes in someone's tone of voice or expression during a conversation.", zh:"對話的時候，你常常會注意到對方語氣或表情上細微的變化。"},
+  {id:9, dim:'S', en:"In a group setting, you're often aware of how different people in the room seem to be feeling.", zh:"在一群人之中，你常常會留意到不同人此刻大概是什麼樣的心情狀態。"},
+  {id:10, dim:'E', en:"A piece of music, a view, or a small act of kindness can affect you more than you expected.", zh:"一段音樂、一片風景，或是一個微小的善意，有時候帶給你的感受，會比你預期的更深。"},
+  {id:11, dim:'E', en:"Something simple — light through a window, a familiar smell, a stranger's small gesture — can unexpectedly move you.", zh:"一些很簡單的事「窗外灑進來的光、一個熟悉的味道、陌生人不經意的一個舉動」，有時候會出乎意料地打動你。"},
+  {id:12, dim:'R', en:"When something meaningful happens, the feeling tends to stay with you rather than pass quickly.", zh:"有意義的事情發生時，那種感覺常常會留下來並記得，而不是很快就過去。"},
+  {id:13, dim:'R', en:"Your emotional response to a situation is sometimes stronger or lasts longer than the situation itself.", zh:"面對某些狀況時，你的「情緒反應」有時候會比那件事本身更強烈，或持續得更久。"},
+  {id:14, dim:'O', en:"When there's a lot happening at once — noise, conversation, movement — it becomes harder for you to stay focused.", zh:"當聲音、對話、走動同時發生時，你會比較難維持專注。"},
+  {id:15, dim:'O', en:"After a long or eventful day, you feel a strong need for quiet time before you can fully relax.", zh:"經過忙碌或刺激較多的一天後，你會很需要一段安靜的時間，才能真正放鬆下來。"}
+];
+
+const DIM_LABELS = {
+  D:{en:"Sensitivity to Details", zh:"細節敏感度"},
+  P:{en:"Depth of Processing", zh:"深度處理"},
+  S:{en:"Social Sensitivity", zh:"社交敏感度"},
+  E:{en:"Positive Experiences", zh:"正向經驗敏感度"},
+  R:{en:"Emotional Reactivity", zh:"情緒反應強度"},
+  O:{en:"Overstimulation", zh:"過度刺激反應"}
+};
+
+const ARCHETYPES = {
+  littleNoticer:{
+    en:"The Little Noticer", zh:"小小拾光者", img:"little-noticer.png",
+    storyEn:"Some little things don't escape your notice.", storyZh:"有些很小很小的東西，總是逃不過你的眼睛。",
+    giftEn:"You may notice small details and quiet shifts that others tend to move past — a change in tone, a subtle clue, something easy to miss.",
+    giftZh:"你可能常常注意到別人容易略過的細節與微小變化，可能是一個語氣的轉折、一個不明顯的線索、一些很容易被忽略的小事。",
+    careEn:"Because you notice so much, it may help to remember you don't have to keep track of everything at once.",
+    careZh:"正因為你注意到的事情很多，或許可以提醒自己，不需要把所有事情都同時記在心上。",
+    formula:d=>(d.D+d.S)/2
+  },
+  deepDiver:{
+    en:"The Deep Diver", zh:"深深潛水員", img:"deep-diver.png",
+    storyEn:"Some things make you want to dive a little deeper.", storyZh:"有些事情，你總想再往下看看。",
+    giftEn:"You may notice layers and connections that others move past — a conversation, a decision, or a brief moment may continue unfolding in your mind even after it has ended.",
+    giftZh:"你可能會注意到別人容易略過的層次與連結，有些對話、決定或短暫片刻，即使已經結束，畫面也可能還在你心裡繼續展開。",
+    careEn:"Sometimes you may benefit from knowing when to come back to the surface.",
+    careZh:"有時候，適時地讓自己回到水面上，或許對你會是件好事。",
+    formula:d=>(d.P+d.R)/2
+  },
+  wonderCollector:{
+    en:"The Wonder Collector", zh:"驚喜收藏家", img:"wonder-collector.png",
+    storyEn:"A song, a ray of light, or a small act of kindness might become something you quietly keep.", storyZh:"一首歌、一束光，或是一個人的善意，都可能被你偷偷收藏起來。",
+    giftEn:"You may notice and hold onto small moments of beauty and warmth that others might pass by without a second thought.",
+    giftZh:"你可能會留意並記住一些美好與溫暖的瞬間，而這些瞬間，別人也許看過就忘了。",
+    careEn:"Because these moments can carry weight, it may help to simply enjoy them — without feeling you need to hold onto every one.",
+    careZh:"正因為這些片刻對你來說有分量，或許可以試著單純享受它們，而不必每一個都緊緊留住。",
+    formula:d=>(d.E+d.R)/2
+  },
+  quietSeeker:{
+    en:"The Quiet Seeker", zh:"悄悄尋靜者", img:"quiet-seeker.png",
+    storyEn:"When the world gets loud, you know how to look for a quieter place.", storyZh:"當世界太吵，你會開始尋找一個可以呼吸的地方。",
+    giftEn:"You may have a clear sense of when you need space, and the instinct to look for it.",
+    giftZh:"你可能很清楚自己什麼時候需要一點空間，也懂得主動去尋找它。",
+    careEn:"Building in quiet moments before you feel overwhelmed, rather than after, may serve you well.",
+    careZh:"在感覺負荷過大之前，先為自己安排一些安靜的片刻，或許會比事後補救更有幫助。",
+    formula:d=>d.O*0.6 + ((d.D+d.S)/2)*0.4
+  },
+  quietObserver:{
+    en:"The Quiet Observer", zh:"默默觀察家", img:"quiet-observer.png",
+    storyEn:"You notice the little things happening between people.", storyZh:"你很容易注意到人與人之間那些細微的變化。",
+    giftEn:"You may sense shifts in a room, or in a relationship, before they're said out loud.",
+    giftZh:"你可能會在一段關係或一個空間裡，先於言語察覺到一些轉變。",
+    careEn:"Noticing so much between people can be a lot to carry — it may help to check in on what you're feeling, not just other people's emotional responses.",
+    careZh:"留意這麼多人與人之間的變化，有時候也是一種負荷！或許可以練習回頭問問自己的感受，而不只是留意別人的情緒反應。",
+    formula:d=>d.S*0.5 + ((d.E+d.R)/2)*0.5
+  }
+};
+
+const SCREEN_ORDER = ['cover','concept','before','q1','q2','q3','q4','loading','result','giftcare','map','reflect','share','email','refs'];
+const QUESTION_PAGES = [ QUESTIONS.slice(0,4), QUESTIONS.slice(4,8), QUESTIONS.slice(8,12), QUESTIONS.slice(12,15) ];
+
+let answers = JSON.parse(localStorage.getItem('hsp_answers') || '{}');
+let currentResult = null;
+
+/* ============ NAV ============ */
+function goTo(screenId){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelector(`[data-screen="${screenId}"]`).classList.add('active');
+  updateChrome(screenId);
+  window.scrollTo(0,0);
+}
+function currentScreenId(){
+  return document.querySelector('.screen.active').dataset.screen;
+}
+function updateChrome(screenId){
+  const backBtn = document.getElementById('backBtn');
+  const noBack = ['cover','loading','result'];
+  backBtn.classList.toggle('show', !noBack.includes(screenId));
+
+  const dotsWrap = document.getElementById('progressDots');
+  const qIndex = ['q1','q2','q3','q4'].indexOf(screenId);
+  dotsWrap.innerHTML = '';
+  if(qIndex >= 0){
+    for(let i=0;i<4;i++){
+      const d = document.createElement('div');
+      d.className = 'dot' + (i<=qIndex ? ' active' : '');
+      dotsWrap.appendChild(d);
+    }
+  }
+}
+document.getElementById('backBtn').addEventListener('click', ()=>{
+  const idx = SCREEN_ORDER.indexOf(currentScreenId());
+  if(idx > 0){
+    let target = SCREEN_ORDER[idx-1];
+    if(target === 'loading') target = 'q4';
+    goTo(target);
+  }
+});
+
+/* ============ RENDER QUESTION PAGES ============ */
+function renderQuestionPage(pageIndex){
+  const questions = QUESTION_PAGES[pageIndex];
+  const container = document.getElementById(`qpage-${pageIndex+1}`);
+  container.innerHTML = questions.map(q => `
+    <div class="q-block">
+      <div class="q-num">Q${q.id} / 15</div>
+      <div class="q-en">${q.en}</div>
+      <div class="q-zh">${q.zh}</div>
+      <div class="scale">
+        ${[1,2,3,4,5].map(v => `
+          <label>
+            <input type="radio" name="q${q.id}" value="${v}" ${answers[q.id]==v?'checked':''} onchange="setAnswer(${q.id}, ${v}, ${pageIndex})">
+            <div class="bubble">${v}</div>
+          </label>
+        `).join('')}
+      </div>
+    </div>
+  `).join('') + `<div class="scale-caption"><span>不像我</span><span>非常像我</span></div>`;
+  checkPageComplete(pageIndex);
+}
+function setAnswer(qid, val, pageIndex){
+  answers[qid] = val;
+  localStorage.setItem('hsp_answers', JSON.stringify(answers));
+  checkPageComplete(pageIndex);
+}
+function checkPageComplete(pageIndex){
+  const questions = QUESTION_PAGES[pageIndex];
+  const complete = questions.every(q => answers[q.id] !== undefined);
+  const btn = document.getElementById(`qnext-${pageIndex+1}`);
+  if(btn) btn.disabled = !complete;
+}
+[0,1,2,3].forEach(renderQuestionPage);
+
+/* ============ SCORING ============ */
+function avg(nums){ return nums.reduce((a,b)=>a+b,0) / nums.length; }
+
+function computeDimensions(){
+  const dims = {};
+  ['D','P','S','E','R','O'].forEach(dim=>{
+    const qs = QUESTIONS.filter(q=>q.dim===dim);
+    const raw = avg(qs.map(q=>answers[q.id]));
+    dims[dim] = raw; // 1-5 raw
+  });
+  return dims;
+}
+function normalize(raw){ return (raw - 1) / 4 * 100; }
+
+function computeResult(){
+  goTo('loading');
+  setTimeout(()=>{
+    const rawDims = computeDimensions();
+    const normDims = {};
+    Object.keys(rawDims).forEach(k => normDims[k] = normalize(rawDims[k]));
+
+    const scored = Object.entries(ARCHETYPES).map(([key, arche]) => ({
+      key, arche, score: arche.formula(normDims)
+    })).sort((a,b)=>b.score - a.score);
+
+    const primary = scored[0];
+    const secondary = scored[1];
+    const gap = primary.score - secondary.score;
+
+    currentResult = { primary, secondary, gap, normDims };
+    renderResult();
+    renderGiftCare();
+    renderMap(normDims);
+    renderShareCard();
+    goTo('result');
+  }, 900);
+}
+
+/* ============ RENDER RESULT ============ */
+function renderResult(){
+  const { primary, secondary, gap } = currentResult;
+  const figWrap = document.getElementById('resultFigure');
+  const nameWrap = document.getElementById('resultName');
+  const leadWrap = document.getElementById('resultLead');
+
+  if(gap < 8){
+    figWrap.className = 'result-figure dual';
+    figWrap.innerHTML = `<img src="${primary.arche.img}" alt="${primary.arche.en}"><img class="secondary" src="${secondary.arche.img}" alt="${secondary.arche.en}">`;
+    nameWrap.innerHTML = `<div class="display en">${primary.arche.en} &amp; ${secondary.arche.en}</div><div class="display zh">${primary.arche.zh} × ${secondary.arche.zh}</div>`;
+    document.getElementById('resultStoryEn').textContent = '';
+    document.getElementById('resultStoryZh').textContent = '';
+    leadWrap.innerHTML = `<p class="en" style="text-align:center;">You might find yourself a little like both ${primary.arche.en} and ${secondary.arche.en}.</p><p class="zh" style="text-align:center;">走著走著，你也許會發現自己同時有點像 ${primary.arche.zh} 與 ${secondary.arche.zh}。</p>`;
+  } else if(gap <= 25){
+    figWrap.className = 'result-figure dual';
+    figWrap.innerHTML = `<img src="${primary.arche.img}" alt="${primary.arche.en}"><img class="secondary" src="${secondary.arche.img}" alt="${secondary.arche.en}">`;
+    nameWrap.innerHTML = `<div class="display en">${primary.arche.en}</div><div class="display zh">${primary.arche.zh}</div>`;
+    document.getElementById('resultStoryEn').textContent = primary.arche.storyEn;
+    document.getElementById('resultStoryZh').textContent = primary.arche.storyZh;
+    leadWrap.innerHTML = `<p class="en" style="text-align:center;">You might find yourself a little like ${primary.arche.en}, while also carrying a touch of ${secondary.arche.en}.</p><p class="zh" style="text-align:center;">走著走著，你也許會發現自己有點像 ${primary.arche.zh}，同時你身上似乎也帶著一點 ${secondary.arche.zh} 的特質。</p>`;
+  } else {
+    figWrap.className = 'result-figure';
+    figWrap.innerHTML = `<img src="${primary.arche.img}" alt="${primary.arche.en}">`;
+    nameWrap.innerHTML = `<div class="display en">${primary.arche.en}</div><div class="display zh">${primary.arche.zh}</div>`;
+    document.getElementById('resultStoryEn').textContent = primary.arche.storyEn;
+    document.getElementById('resultStoryZh').textContent = primary.arche.storyZh;
+    leadWrap.innerHTML = `<p class="muted" style="text-align:center; font-size:13px;">A quieter trace of ${secondary.arche.en} / ${secondary.arche.zh} also showed up in your answers.</p>`;
+  }
+}
+
+function renderGiftCare(){
+  const { primary } = currentResult;
+  const a = primary.arche;
+  document.getElementById('giftCareCard').innerHTML = `
+    <div class="gc-block">
+      <div class="gc-label">Gift 你的特質</div>
+      <p class="en">${a.giftEn}</p>
+      <p class="zh" style="margin-bottom:0;">${a.giftZh}</p>
+    </div>
+    <div class="gc-block">
+      <div class="gc-label">Care 給自己的提醒</div>
+      <p class="en">${a.careEn}</p>
+      <p class="zh" style="margin-bottom:0;">${a.careZh}</p>
+    </div>
+  `;
+}
+
+function renderMap(normDims){
+  const wrap = document.getElementById('mapBars');
+  wrap.innerHTML = Object.entries(DIM_LABELS).map(([key,label])=>`
+    <div class="dim-row">
+      <div class="dim-label"><span>${label.en}</span><span class="zh">${label.zh}</span></div>
+      <div class="dim-track"><div class="dim-fill" style="width:${normDims[key]}%"></div></div>
+    </div>
+  `).join('');
+}
+
+function renderShareCard(){
+  const { primary } = currentResult;
+  const a = primary.arche;
+  document.getElementById('shareCard').innerHTML = `
+    <div class="brand">My Human Space Result / 我在 Human Space 遇見的是</div>
+    <img src="${a.img}" alt="${a.en}">
+    <div class="display en" style="font-size:20px;">${a.en}</div>
+    <div class="display zh" style="font-size:16px; margin-bottom:8px;">${a.zh}</div>
+    <p class="en" style="font-size:13px; font-style:italic;">${a.storyEn}</p>
+    <p class="zh" style="font-size:12.5px; font-style:italic;">${a.storyZh}</p>
+    <div style="margin-top:12px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--slate-deep);">How do you experience the world? — Human Space</div>
+  `;
+}
+
+/* ============ SHARE / SAVE ============ */
+function shareResult(){
+  const { primary } = currentResult;
+  const text = `I got ${primary.arche.en} (${primary.arche.zh}) on Human Space's "How Do You Experience the World?" quiz.`;
+  if(navigator.share){
+    navigator.share({ title:'Human Space', text }).catch(()=>{});
+  } else {
+    saveResultImage();
+  }
+}
+function saveResultImage(){
+  const { primary } = currentResult;
+  const canvas = document.getElementById('cardCanvas');
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+
+  ctx.fillStyle = '#F6F1E7';
+  ctx.fillRect(0,0,w,h);
+
+  ctx.fillStyle = '#5C7A99';
+  ctx.font = '600 22px "Work Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('MY HUMAN SPACE RESULT', w/2, 90);
+
+  const img = new Image();
+  img.onload = ()=>{
+    const imgW = 260, imgH = img.height * (imgW/img.width);
+    ctx.drawImage(img, w/2 - imgW/2, 160, imgW, imgH);
+
+    ctx.fillStyle = '#2B2A33';
+    ctx.font = '600 40px "Fraunces", serif';
+    ctx.fillText(primary.arche.en, w/2, 160+imgH+70);
+    ctx.font = '500 28px "Noto Serif TC", serif';
+    ctx.fillText(primary.arche.zh, w/2, 160+imgH+120);
+
+    ctx.font = 'italic 20px "Work Sans", sans-serif';
+    ctx.fillStyle = '#5A5A63';
+    wrapText(ctx, primary.arche.storyZh, w/2, 160+imgH+170, 600, 30);
+
+    ctx.font = '600 16px "Work Sans", sans-serif';
+    ctx.fillStyle = '#5C7A99';
+    ctx.fillText('How do you experience the world?  ·  Human Space', w/2, h-60);
+
+    const link = document.createElement('a');
+    link.download = `human-space-${primary.key}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  };
+  img.src = primary.arche.img;
+}
+function wrapText(ctx, text, x, y, maxWidth, lineHeight){
+  const chars = text.split('');
+  let line = '';
+  let curY = y;
+  chars.forEach(ch=>{
+    const test = line + ch;
+    if(ctx.measureText(test).width > maxWidth && line !== ''){
+      ctx.fillText(line, x, curY);
+      line = ch;
+      curY += lineHeight;
+    } else {
+      line = test;
+    }
+  });
+  ctx.fillText(line, x, curY);
+}
+
+/* ============ EMAIL ============ */
+function handleEmailSubmit(e){
+  e.preventDefault();
+  // Replace this handler with your ConvertKit form's own submit behavior once the embed code is added.
+  goTo('refs');
+}
+
+/* ============ RESTART ============ */
+function restartQuiz(){
+  answers = {};
+  localStorage.removeItem('hsp_answers');
+  [0,1,2,3].forEach(renderQuestionPage);
+  goTo('cover');
+}
+</script>
+</body>
+</html>
