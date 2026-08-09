@@ -92,7 +92,7 @@
   .cf-3{ width:210px; top:22%; left:-24%; transform:rotate(8deg); }
   .cf-4{ width:190px; top:18%; right:-22%; transform:rotate(-9deg); }
   .cf-5{ width:170px; bottom:-12%; right:-14%; transform:rotate(6deg); }
-  .cover-inner{ position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; width:100%; }
+  .cover-inner{ position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; width:100%; }
   .cover-title{ font-family:'Noto Serif TC',serif; font-weight:700; font-size:23px; line-height:1.55; color:var(--ink); }
   .cover-sub{ margin-top:16px; color:var(--ink-soft); font-size:13.5px; line-height:2.1; }
   .cover-time{ font-size:11.5px; color:var(--ink-faint); margin:22px 0 14px; }
@@ -237,7 +237,7 @@
       <div class="accent-wash" style="background:var(--mustard);"></div>
       <div class="corner-figure" style="width:150px; right:-30px; top:-8px; opacity:0.85; transform:rotate(9deg);"><img src="deep-diver.png" alt=""></div>
       <div class="corner-figure" style="width:120px; left:-24px; bottom:70px; opacity:0.8; transform:rotate(-8deg);"><img src="quiet-seeker.png" alt=""></div>
-      <div class="page-content" style="align-items:center; text-align:center; justify-content:flex-end; padding-bottom:14px;">
+      <div class="page-content" style="align-items:center; text-align:center; justify-content:center; padding-bottom:14px;">
         <div class="p-title" style="font-size:19px; text-align:center;">15 個簡短的敘述<br>請依照當下真實的感覺作答</div>
         <div class="scale-preview" style="margin-top:24px;">
           <span style="font-size:12px; color:var(--ink-soft); margin-right:10px;">1 不像我</span>
@@ -296,18 +296,17 @@
       <div class="reflect-shape" style="width:50px; height:50px; background:var(--coral); opacity:0.35; bottom:100px; left:10px;"></div>
       <div class="reflect-shape" style="width:34px; height:34px; background:var(--slate); opacity:0.4; top:60px; right:20px;"></div>
       <div class="page-content" style="align-items:center; justify-content:center; text-align:center;">
-        <div class="p-title serif" style="font-size:18px; line-height:1.9;">你不需要對所有事情都有強烈感受，<br>才能擁有自己的感受世界。</div>
+        <div class="p-title serif" style="font-size:18px; line-height:1.9;">你不需要對所有事情都有強烈反應，<br>才能擁有自己的感受世界。</div>
       </div>
       <div class="folio">12</div>
     </section>
 
     <!-- Share -->
     <section class="page" data-page="share">
-      <div class="page-content">
+      <div class="page-content" style="justify-content:center;">
         <div class="share-card" id="shareCard"><div class="brand">Human Space</div></div>
-        <button class="action-btn" onclick="saveResultImage()">儲存結果並分享</button>
+        <p class="tag-hint" style="font-size:14px; font-weight:600; color:var(--ink); margin-top:6px;">截圖並分享到社群</p>
         <p class="tag-hint">分享時記得標記我們 @humanspace____</p>
-        <canvas id="cardCanvas" width="800" height="1000" style="display:none;"></canvas>
       </div>
       <div class="folio">13</div>
     </section>
@@ -348,9 +347,9 @@
 
     <!-- Disclaimer -->
     <section class="page" data-page="disclaimer">
-      <div class="page-content">
-        <div class="p-title" style="font-size:16px;">免責聲明</div>
-        <div class="disclaimer">本測驗提供自我探索娛樂使用。內容參考 Sensory Processing Sensitivity（SPS）相關研究，但並非官方 HSP Scale 或 HSP-R，也未經臨床或心理計量驗證。本體驗不能用於診斷或排除任何心理或身體健康狀況。</div>
+      <div class="page-content" style="justify-content:center;">
+        <div class="p-title" style="font-size:16px; text-align:center;">免責聲明</div>
+        <div class="disclaimer" style="text-align:center;">本測驗提供自我探索娛樂使用。內容參考 Sensory Processing Sensitivity（SPS）相關研究，但並非官方 HSP Scale 或 HSP-R，也未經臨床或心理計量驗證。本體驗不能用於診斷或排除任何心理或身體健康狀況。</div>
         <button class="action-btn ghost" style="margin-top:20px;" onclick="restartQuiz()">重新測驗</button>
       </div>
       <div class="folio">16</div>
@@ -530,40 +529,72 @@ function computeResult(){
   renderResult(); renderGiftCare(); renderMap(normDims); renderShareCard();
 }
 
-function renderResult(){
+// Single source of truth for how the combo result should be presented —
+// used identically by the result page, gift/care page, and share page.
+function getResultPresentation(){
   const { primary, secondary, gap } = currentResult;
-  const stage = document.getElementById('resultFigureStage');
-  const nameWrap = document.getElementById('resultName');
-  const leadWrap = document.getElementById('resultLead');
-  const storyWrap = document.getElementById('resultStory');
-
+  const p = primary.arche, s = secondary.arche;
   if(gap < 8){
-    stage.innerHTML = `
-      <img src="${primary.arche.img}" style="width:170px; left:8%; top:0; transform:rotate(-6deg); z-index:2;">
-      <img src="${secondary.arche.img}" style="width:150px; right:2%; top:30px; transform:rotate(7deg); z-index:1;">`;
-    nameWrap.textContent = `${primary.arche.zh} × ${secondary.arche.zh}`;
-    storyWrap.textContent = '';
-    leadWrap.innerHTML = `你也許會發現自己同時有點像 <strong>${primary.arche.zh}</strong> 與 <strong>${secondary.arche.zh}</strong>。`;
+    return {
+      mode:'dual',
+      title: `${p.zh} × ${s.zh}`,
+      leadHTML: `你也許會發現自己同時有點像 <strong>${p.zh}</strong> 與 <strong>${s.zh}</strong>。`,
+      figureHTML: `
+        <img src="${p.img}" style="width:170px; left:8%; top:0; transform:rotate(-6deg); z-index:2;">
+        <img src="${s.img}" style="width:150px; right:2%; top:30px; transform:rotate(7deg); z-index:1;">`,
+      storyHTML: '',
+      shareImgHTML: `<div style="display:flex; justify-content:center; gap:6px;"><img src="${p.img}" style="width:150px;"><img src="${s.img}" style="width:130px; margin-top:20px;"></div>`,
+      shareStoryHTML: `<p style="font-size:12px; font-style:italic; font-family:'Lora',serif; color:var(--ink-soft);">${p.story}</p><p style="font-size:12px; font-style:italic; font-family:'Lora',serif; color:var(--ink-soft); margin-top:4px;">${s.story}</p>`,
+      giftCareHTML: `
+        <div class="gc-block"><div class="gc-label">${p.zh} · 你的特質</div><p class="p-body" style="text-align:center;">${p.gift}</p></div>
+        <div class="gc-block"><div class="gc-label">${p.zh} · 給自己的提醒</div><p class="p-body" style="text-align:center;">${p.care}</p></div>
+        <div class="gc-block"><div class="gc-label">${s.zh} · 你的特質</div><p class="p-body" style="text-align:center;">${s.gift}</p></div>
+        <div class="gc-block"><div class="gc-label">${s.zh} · 給自己的提醒</div><p class="p-body" style="text-align:center;">${s.care}</p></div>`
+    };
   } else if(gap <= 25){
-    stage.innerHTML = `
-      <img src="${primary.arche.img}" style="width:190px; left:50%; top:0; transform:translateX(-50%) rotate(-3deg); z-index:2;">
-      <img src="${secondary.arche.img}" style="width:120px; right:0%; bottom:0; transform:rotate(8deg); z-index:1; opacity:0.9;">`;
-    nameWrap.textContent = primary.arche.zh;
-    storyWrap.textContent = primary.arche.story;
-    leadWrap.innerHTML = `你也許會發現自己有點像 <strong>${primary.arche.zh}</strong>，同時你身上似乎也帶著一點 <strong>${secondary.arche.zh}</strong> 的特質。`;
+    return {
+      mode:'primary-secondary',
+      title: `${p.zh} × ${s.zh}`,
+      leadHTML: `你也許會發現自己有點像 <strong>${p.zh}</strong>，同時你身上似乎也帶著一點 <strong>${s.zh}</strong> 的特質。`,
+      figureHTML: `
+        <img src="${p.img}" style="width:190px; left:50%; top:0; transform:translateX(-50%) rotate(-3deg); z-index:2;">
+        <img src="${s.img}" style="width:120px; right:0%; bottom:0; transform:rotate(8deg); z-index:1; opacity:0.9;">`,
+      storyHTML: p.story,
+      shareImgHTML: `<div style="display:flex; justify-content:center; align-items:flex-end; gap:6px;"><img src="${p.img}" style="width:170px;"><img src="${s.img}" style="width:110px;"></div>`,
+      shareStoryHTML: `<p style="font-size:12px; font-style:italic; font-family:'Lora',serif; color:var(--ink-soft);">${p.story}</p>`,
+      giftCareHTML: `
+        <div class="gc-block"><div class="gc-label">你的特質</div><p class="p-body" style="text-align:center;">${p.gift}</p></div>
+        <div class="gc-block"><div class="gc-label">給自己的提醒</div><p class="p-body" style="text-align:center;">${p.care}</p></div>
+        <div class="gc-block"><div class="gc-label">也帶著一點 ${s.zh}</div><p class="p-body" style="text-align:center;">${s.story}</p></div>`
+    };
   } else {
-    stage.innerHTML = `<img src="${primary.arche.img}" style="width:210px; left:50%; top:0; transform:translateX(-50%);">`;
-    nameWrap.textContent = primary.arche.zh;
-    storyWrap.textContent = primary.arche.story;
-    leadWrap.innerHTML = `<span style="color:var(--ink-faint); font-size:12.5px;"><strong>${secondary.arche.zh}</strong> 的痕跡也悄悄出現在你的回答裡。</span>`;
+    return {
+      mode:'primary',
+      title: p.zh,
+      leadHTML: `<span style="color:var(--ink-faint); font-size:12.5px;"><strong>${s.zh}</strong> 的痕跡也悄悄出現在你的回答裡。</span>`,
+      figureHTML: `<img src="${p.img}" style="width:210px; left:50%; top:0; transform:translateX(-50%);">`,
+      storyHTML: p.story,
+      shareImgHTML: `<img src="${p.img}" alt="" style="width:200px;">`,
+      shareStoryHTML: `<p style="font-size:12px; font-style:italic; font-family:'Lora',serif; color:var(--ink-soft);">${p.story}</p>`,
+      giftCareHTML: `
+        <div class="gc-block"><div class="gc-label">你的特質</div><p class="p-body" style="text-align:center;">${p.gift}</p></div>
+        <div class="gc-block"><div class="gc-label">給自己的提醒</div><p class="p-body" style="text-align:center;">${p.care}</p></div>`
+    };
   }
 }
+
+function renderResult(){
+  const pres = getResultPresentation();
+  document.getElementById('resultFigureStage').innerHTML = pres.figureHTML;
+  document.getElementById('resultName').textContent = pres.title;
+  document.getElementById('resultStory').textContent = pres.storyHTML;
+  document.getElementById('resultLead').innerHTML = pres.leadHTML;
+}
 function renderGiftCare(){
-  const a = currentResult.primary.arche;
+  const pres = getResultPresentation();
   document.getElementById('giftCareCard').innerHTML = `
-    <div class="p-title" style="font-size:17px; text-align:center;">${a.zh}</div>
-    <div class="gc-block"><div class="gc-label">你的特質</div><p class="p-body" style="text-align:center;">${a.gift}</p></div>
-    <div class="gc-block"><div class="gc-label">給自己的提醒</div><p class="p-body" style="text-align:center;">${a.care}</p></div>`;
+    <div class="p-title" style="font-size:17px; text-align:center;">${pres.title}</div>
+    ${pres.giftCareHTML}`;
 }
 function renderMap(normDims){
   document.getElementById('mapBars').innerHTML = Object.entries(DIM_LABELS).map(([key,label])=>`
@@ -573,50 +604,12 @@ function renderMap(normDims){
     </div>`).join('');
 }
 function renderShareCard(){
-  const a = currentResult.primary.arche;
+  const pres = getResultPresentation();
   document.getElementById('shareCard').innerHTML = `
     <div class="brand">我在 Human Space 遇見的是</div>
-    <img src="${a.img}" alt="">
-    <div class="p-title" style="font-size:17px; margin-bottom:6px;">${a.zh}</div>
-    <p style="font-size:12px; font-style:italic; font-family:'Lora',serif; color:var(--ink-soft);">${a.story}</p>`;
-}
-function saveResultImage(){
-  const a = currentResult.primary.arche;
-  const canvas = document.getElementById('cardCanvas');
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width, h = canvas.height;
-
-  function draw(){
-    ctx.fillStyle = '#FBF6EA'; ctx.fillRect(0,0,w,h);
-    ctx.fillStyle = '#5C7A99'; ctx.font = '600 22px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('我在 HUMAN SPACE 遇見的是', w/2, 90);
-    const img = new Image();
-    img.onload = ()=>{
-      const imgW = 300, imgH = img.height * (imgW/img.width);
-      ctx.drawImage(img, w/2 - imgW/2, 150, imgW, imgH);
-      ctx.fillStyle = '#3A342A'; ctx.font = '700 44px "Noto Serif TC", serif';
-      ctx.fillText(a.zh, w/2, 150+imgH+80);
-      ctx.font = 'italic 22px "Noto Serif TC", serif'; ctx.fillStyle = '#5A5A63';
-      wrapText(ctx, a.story, w/2, 150+imgH+140, 620, 32);
-      const link = document.createElement('a');
-      link.download = `human-space-${a.zh}.png`;
-      link.href = canvas.toDataURL('image/png');
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    };
-    img.src = a.img;
-  }
-  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(draw); } else { draw(); }
-}
-function wrapText(ctx, text, x, y, maxWidth, lineHeight){
-  const chars = text.split(''); let line=''; let curY=y;
-  chars.forEach(ch=>{
-    const test = line+ch;
-    if(ctx.measureText(test).width > maxWidth && line!==''){ ctx.fillText(line,x,curY); line=ch; curY+=lineHeight; }
-    else{ line=test; }
-  });
-  ctx.fillText(line,x,curY);
+    ${pres.shareImgHTML}
+    <div class="p-title" style="font-size:17px; margin:10px 0 6px;">${pres.title}</div>
+    ${pres.shareStoryHTML}`;
 }
 function restartQuiz(){
   answers = {}; localStorage.removeItem('hsp_answers_zh_v3');
