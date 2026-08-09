@@ -84,28 +84,26 @@
   .en-italic{ font-family:'Lora', serif; font-style:italic; }
 
   /* ---------- Cover ---------- */
-  .page.cover{ align-items:center; justify-content:center; text-align:center; background:var(--slate-deep); padding:56px 26px 26px; }
-  .cover .book-header img{ filter:brightness(0) invert(1); opacity:0.95; }
+  .page.cover{ align-items:center; justify-content:center; text-align:center; background:var(--paper); padding:56px 26px 26px; }
   .cover-figures{
-    position:absolute; inset:0; z-index:1; display:flex; align-items:center; justify-content:center;
-    opacity:0.9;
+    position:absolute; inset:0; z-index:1; overflow:hidden;
   }
-  .cover-figures img{ position:absolute; filter: drop-shadow(0 10px 16px rgba(0,0,0,0.28)); }
-  .cf-1{ width:74px; top:8%; left:2%; transform:rotate(-8deg); }
-  .cf-2{ width:64px; top:6%; right:3%; transform:rotate(7deg); }
-  .cf-3{ width:78px; bottom:26%; left:-2%; transform:rotate(6deg); }
-  .cf-4{ width:70px; bottom:24%; right:0%; transform:rotate(-6deg); }
-  .cf-5{ width:66px; bottom:4%; left:32%; transform:rotate(2deg); }
+  .cover-figures img{ position:absolute; filter: drop-shadow(0 10px 16px rgba(58,52,42,0.18)); opacity:0.95; }
+  .cf-1{ width:92px; top:5%; left:-10%; transform:rotate(-14deg); }
+  .cf-2{ width:80px; top:10%; right:-8%; transform:rotate(11deg); }
+  .cf-3{ width:104px; bottom:30%; left:-12%; transform:rotate(9deg); }
+  .cf-4{ width:88px; bottom:20%; right:-10%; transform:rotate(-10deg); }
+  .cf-5{ width:96px; bottom:-4%; left:26%; transform:rotate(4deg); }
   .cover-inner{ position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; height:100%; width:100%; }
-  .cover-title{ font-family:'Noto Serif TC',serif; font-weight:700; font-size:25px; line-height:1.55; color:#fff; margin-top:30px; }
-  .cover-sub{ margin-top:16px; color:rgba(255,255,255,0.9); font-size:14px; line-height:2.05; }
+  .cover-title{ font-family:'Noto Serif TC',serif; font-weight:700; font-size:24px; line-height:1.55; color:var(--ink); margin-top:34px; }
+  .cover-sub{ margin-top:16px; color:var(--ink-soft); font-size:13.5px; line-height:2.1; }
   .cover-spacer{ flex:1; }
-  .cover-time{ font-size:12px; color:rgba(255,255,255,0.72); margin-bottom:14px; }
+  .cover-time{ font-size:11.5px; color:var(--ink-faint); margin-bottom:14px; }
   .cover-btn{
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    background: var(--mustard); color:var(--ink); font-weight:700; font-size:15.5px;
+    background: var(--coral); color:#fff; font-weight:700; font-size:15px;
     font-family:'Noto Sans TC',sans-serif; border:none; border-radius:999px;
-    padding:14px 30px; cursor:pointer; box-shadow:0 10px 20px -8px rgba(0,0,0,0.4);
+    padding:14px 30px; cursor:pointer; box-shadow:0 10px 20px -10px rgba(58,52,42,0.5);
   }
   .cover-btn:active{ transform:translateY(1px); }
 
@@ -115,11 +113,11 @@
   .p-body + .p-body{ margin-top:18px; }
 
   /* scale preview circles on "before" page */
-  .scale-preview{ display:flex; align-items:center; justify-content:center; gap:10px; margin:22px 0; }
+  .scale-preview{ display:flex; align-items:center; justify-content:center; gap:7px; flex-wrap:nowrap; }
   .sp-circle{
-    width:32px;height:32px;border-radius:50%;
+    width:26px;height:26px;border-radius:50%; flex-shrink:0;
     display:flex;align-items:center;justify-content:center;
-    font-size:13px; font-weight:600; color:#fff;
+    font-size:11px; font-weight:600; color:#fff;
     font-family:'Noto Serif TC',serif;
   }
   .scale-labels{ display:flex; justify-content:space-between; font-size:12px; color:var(--ink-soft); margin-top:2px; }
@@ -128,19 +126,19 @@
   .q-block{ margin-bottom:20px; padding-bottom:18px; border-bottom:1px dashed rgba(58,52,42,0.16); }
   .q-block:last-child{ border-bottom:none; margin-bottom:0; padding-bottom:0; }
   .q-num{ font-family:'Noto Serif TC',serif; font-weight:700; font-size:13px; color:var(--slate-deep); margin-bottom:6px; }
-  .q-zh{ font-size:14.5px; line-height:1.7; margin-bottom:12px; }
-  .scale{ display:flex; justify-content:space-between; gap:6px; }
-  .scale label{ position:relative; flex:1; text-align:center; cursor:pointer; }
-  .scale input{ position:absolute; opacity:0; width:100%; height:100%; margin:0; left:0; top:0; cursor:pointer; }
-  .scale .bubble{
-    width:100%; aspect-ratio:1/1; border-radius:50%;
+  .q-zh{ font-size:14.5px; line-height:1.7; margin-bottom:14px; }
+  .scale{ display:flex; justify-content:center; align-items:center; gap:14px; }
+  .bubble-btn{
+    width:26px; height:26px; border-radius:50%;
     border:1.5px solid rgba(58,52,42,0.22);
     display:flex; align-items:center; justify-content:center;
-    font-size:12.5px; color:var(--ink-soft); background:#fff;
-    transition: all .15s ease;
+    font-size:11px; color:var(--ink-soft); background:#fff;
+    font-family:'Noto Sans TC',sans-serif;
+    transition: all .15s ease; cursor:pointer; padding:0;
+    -webkit-appearance:none; appearance:none;
   }
-  .scale input:checked + .bubble{ background:var(--slate-deep); border-color:var(--slate-deep); color:#fff; }
-  .scale-caption{ display:flex; justify-content:space-between; font-size:10.5px; color:var(--ink-faint); margin-top:8px; }
+  .bubble-btn.selected{ background:var(--slate-deep); border-color:var(--slate-deep); color:#fff; }
+  .scale-caption{ display:flex; justify-content:space-between; font-size:10.5px; color:var(--ink-faint); margin-top:10px; }
 
   /* ---------- result ---------- */
   .result-wrap{ align-items:center; text-align:center; justify-content:center; }
@@ -228,8 +226,8 @@
     <!-- Concept -->
     <section class="page" data-page="concept">
       <div class="accent-wash" style="background:var(--mauve);"></div>
-      <div class="corner-figure" style="width:86px; right:-6px; bottom:14px;"><img src="little-noticer.png" alt=""></div>
-      <div class="page-content">
+      <div class="corner-figure" style="width:130px; right:-14px; bottom:6px; opacity:0.92;"><img src="little-noticer.png" alt=""></div>
+      <div class="page-content" style="justify-content:center;">
         <div class="p-title">敏感，並不是一個開關。</div>
         <div class="p-body">每個人感受世界的方式都不同，<br>有些事情可能很容易被你察覺，<br>有些則可能幾乎不會引起你的注意。</div>
         <div class="p-body">這不是一個要告訴你「你是誰」的測驗，<br>而是一張小小的地圖，<br>陪你看看你是用什麼方式來感受這個世界。</div>
@@ -241,17 +239,19 @@
     <section class="page" data-page="before">
       <div class="accent-wash" style="background:var(--mustard);"></div>
       <div class="corner-figure" style="width:78px; right:-4px; top:56px; opacity:0.85;"><img src="deep-diver.png" alt=""></div>
-      <div class="page-content">
-        <div class="p-title" style="font-size:19px;">15 個簡短的敘述，<br>依照真實的感覺作答</div>
-        <div class="scale-preview">
+      <div class="page-content" style="align-items:center; text-align:center;">
+        <div class="p-title" style="font-size:19px; text-align:center;">15 個簡短的敘述，<br>依照真實的感覺作答</div>
+        <div class="scale-preview" style="margin-top:26px;">
+          <span style="font-size:12px; color:var(--ink-soft); margin-right:12px;">1 不像我</span>
           <div class="sp-circle" style="background:#D9CDBA;">1</div>
           <div class="sp-circle" style="background:#C7B79C;">2</div>
           <div class="sp-circle" style="background:#A99878;">3</div>
           <div class="sp-circle" style="background:#8A7A5C;">4</div>
           <div class="sp-circle" style="background:var(--slate-deep);">5</div>
+          <span style="font-size:12px; color:var(--ink-soft); margin-left:12px;">5 非常像我</span>
         </div>
-        <div class="scale-labels"><span>1 不像我</span><span>5 非常像我</span></div>
-        <div class="p-body" style="margin-top:26px; color:var(--ink-soft); font-size:13.5px;">本測驗共 15 題，約 5–7 分鐘。</div>
+        <div class="cover-spacer"></div>
+        <div class="p-body" style="color:var(--ink-soft); font-size:13px; text-align:center; margin-bottom:8px;">本測驗共 15 題，約 5–7 分鐘</div>
       </div>
       <div class="folio">3</div>
     </section>
@@ -497,12 +497,9 @@ function renderQuestionPage(pageIndex){
     <div class="q-block">
       <div class="q-num">${String(q.id).padStart(2,'0')}</div>
       <div class="q-zh">${q.zh}</div>
-      <div class="scale">
+      <div class="scale" data-qid="${q.id}">
         ${[1,2,3,4,5].map(v => `
-          <label>
-            <input type="radio" name="q${q.id}" value="${v}" ${answers[q.id]==v?'checked':''} onchange="setAnswer(${q.id}, ${v})">
-            <div class="bubble">${v}</div>
-          </label>
+          <button type="button" class="bubble-btn ${answers[q.id]==v?'selected':''}" data-val="${v}" onclick="setAnswer(${q.id}, ${v})">${v}</button>
         `).join('')}
       </div>
     </div>
@@ -511,6 +508,12 @@ function renderQuestionPage(pageIndex){
 function setAnswer(qid, val){
   answers[qid] = val;
   localStorage.setItem('hsp_answers_zh_v3', JSON.stringify(answers));
+  const scaleEl = document.querySelector(`.scale[data-qid="${qid}"]`);
+  if(scaleEl){
+    scaleEl.querySelectorAll('.bubble-btn').forEach(btn=>{
+      btn.classList.toggle('selected', Number(btn.dataset.val) === val);
+    });
+  }
   render();
 }
 [0,1,2,3].forEach(renderQuestionPage);
