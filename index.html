@@ -149,6 +149,7 @@
 
   .gc-block{ margin-bottom:16px; padding-bottom:16px; border-bottom:1px dashed rgba(58,52,42,0.16); text-align:center; }
   .gc-block:last-child{ border-bottom:none; }
+  .gc-wrap{ margin:auto 0; padding:14px 0 8px; }
   .gc-label{ font-family:'Noto Serif TC',serif; font-size:12px; font-weight:700; color:var(--slate-deep); margin-bottom:6px; }
 
   .dim-row{ margin-bottom:13px; text-align:left; }
@@ -275,7 +276,7 @@
     <!-- Gift/Care -->
     <section class="page" data-page="giftcare">
       <div class="accent-wash" style="background:var(--mauve);"></div>
-      <div class="page-content" id="giftCareCard" style="justify-content:center;"></div>
+      <div class="page-content" id="giftCareCard" style="justify-content:flex-start; overflow-y:auto;"></div>
       <div class="folio">10</div>
     </section>
 
@@ -592,9 +593,9 @@ function renderResult(){
 }
 function renderGiftCare(){
   const pres = getResultPresentation();
-  document.getElementById('giftCareCard').innerHTML = `
+  document.getElementById('giftCareCard').innerHTML = `<div class="gc-wrap">
     <div class="p-title" style="font-size:17px; text-align:center;">${pres.title}</div>
-    ${pres.giftCareHTML}`;
+    ${pres.giftCareHTML}</div>`;
 }
 function renderMap(normDims){
   document.getElementById('mapBars').innerHTML = Object.entries(DIM_LABELS).map(([key,label])=>`
